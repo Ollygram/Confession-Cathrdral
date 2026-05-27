@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confession Cathedral</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #eef7f1;
+        --bg2: #dff1e7;
+        --card: #ffffffcc;
+
+        --primary: #2d6a4f;
+        --primary2: #40916c;
+        --accent: #ff9f1c;
+
+        --text: #1b4332;
+        --muted: #52796f;
+
+        --border: #cfe7d9;
+        --danger: #e63946;
+
+        --shadow: 0 10px 30px rgba(45, 106, 79, 0.12);
+        --radius: 22px;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+
+        background:
+          radial-gradient(circle at top left, #d8f3dc 0%, transparent 30%),
+          radial-gradient(circle at bottom right, #ffe8c2 0%, transparent 25%),
+          linear-gradient(135deg, var(--bg), var(--bg2));
+
+        min-height: 100vh;
+        color: var(--text);
+        padding: 30px 18px;
+      }
+
+      #root {
+        max-width: 760px;
+        margin: auto;
+      }
+
+      /* HEADER */
+
+      .header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        margin: auto;
+        margin-bottom: 18px;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, var(--primary), var(--primary2));
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: white;
+        font-size: 2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .title {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      /* FORM */
+
+      .form-box {
+        background: var(--card);
+        backdrop-filter: blur(12px);
+
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+
+        padding: 24px;
+        margin-bottom: 30px;
+
+        box-shadow: var(--shadow);
+      }
+
+      .label {
+        display: block;
+        margin-bottom: 12px;
+
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .textarea {
+        width: 100%;
+        min-height: 140px;
+
+        resize: none;
+        outline: none;
+
+        border: none;
+        border-radius: 18px;
+
+        background: #f8fffb;
+
+        padding: 18px;
+
+        font-size: 1.08rem;
+        line-height: 1.7;
+
+        color: var(--text);
+
+        border: 2px solid transparent;
+
+        transition: 0.2s ease;
+      }
+
+      .textarea:focus {
+        border-color: var(--primary2);
+      }
+
+      .textarea::placeholder {
+        color: #84a59d;
+      }
+
+      .form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-top: 18px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .counter {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .counter.limit {
+        color: var(--danger);
+      }
+
+      .btn {
+        border: none;
+
+        background: linear-gradient(135deg, var(--primary), var(--primary2));
+
+        color: white;
+
+        padding: 14px 28px;
+
+        border-radius: 14px;
+
+        font-size: 1rem;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* FEED */
+
+      .feed-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        margin-bottom: 18px;
+      }
+
+      .feed-line {
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .feed-label {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      /* CARD */
+
+      .card {
+        background: var(--card);
+
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+
+        padding: 22px;
+        margin-bottom: 16px;
+
+        backdrop-filter: blur(10px);
+
+        box-shadow: var(--shadow);
+
+        animation: fade 0.3s ease;
+      }
+
+      .text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text);
+
+        margin-bottom: 18px;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .time {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .delete {
+        border: none;
+        background: none;
+
+        color: #d62828;
+
+        font-size: 0.9rem;
+        font-weight: 700;
+
+        cursor: pointer;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 50px 20px;
+
+        color: var(--muted);
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 18px;
+        }
+
+        .title {
+          font-size: 2.5rem;
+        }
+
+        .form-box,
+        .card {
+          padding: 18px;
+        }
+
+        .textarea {
+          font-size: 1rem;
+        }
+
+        .form-footer {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      const LIMIT = 280;
+
+      function formatTime(time) {
+        return new Date(time).toLocaleString([], {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function Card({ item, onDelete }) {
+        return (
+          <div className="card">
+            <p className="text">{item.text}</p>
+
+            <div className="card-footer">
+              <span className="time">{formatTime(item.createdAt)}</span>
+
+              <button className="delete" onClick={() => onDelete(item.id)}>
+                Delete
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      function App() {
+        const [text, setText] = useState("");
+
+        const [posts, setPosts] = useState([
+          {
+            id: 1,
+            text: "Sometimes I pretend my internet is bad so I can leave meetings early.",
+            createdAt: Date.now() - 100000,
+          },
+          {
+            id: 2,
+            text: "I act confident outside but I still doubt myself every day.",
+            createdAt: Date.now() - 50000,
+          },
+        ]);
+
+        const tooLong = text.length > LIMIT;
+
+        function addPost() {
+          if (!text.trim() || tooLong) return;
+
+          const newPost = {
+            id: Date.now(),
+            text: text.trim(),
+            createdAt: Date.now(),
+          };
+
+          setPosts([newPost, ...posts]);
+
+          setText("");
+        }
+
+        function deletePost(id) {
+          setPosts(posts.filter((post) => post.id !== id));
+        }
+
+        return (
+          <>
+            <header className="header">
+              <div className="logo">✦</div>
+
+              <h1 className="title">Confession Cathedral</h1>
+
+              <p className="subtitle">Anonymous thoughts. Honest moments.</p>
+            </header>
+
+            <section className="form-box">
+              <label className="label">Share your confession</label>
+
+              <textarea
+                className="textarea"
+                placeholder="Type something anonymously..."
+                value={text}
+                maxLength={350}
+                onChange={(e) => setText(e.target.value)}
+              />
+
+              <div className="form-footer">
+                <span className={`counter ${tooLong ? "limit" : ""}`}>
+                  {text.length}/{LIMIT}
+                </span>
+
+                <button
+                  className="btn"
+                  onClick={addPost}
+                  disabled={!text.trim() || tooLong}
+                >
+                  Confess
+                </button>
+              </div>
+            </section>
+
+            <section>
+              <div className="feed-top">
+                <div className="feed-line"></div>
+
+                <span className="feed-label">{posts.length} POSTS</span>
+
+                <div className="feed-line"></div>
+              </div>
+
+              {posts.length === 0 ? (
+                <div className="empty">No confessions yet</div>
+              ) : (
+                posts.map((post) => (
+                  <Card key={post.id} item={post} onDelete={deletePost} />
+                ))
+              )}
+            </section>
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
